@@ -2,6 +2,10 @@ from datetime import date, timedelta
 import logging
 import os
 import tweepy
+from pathlib import Path
+from dotenv import load_dotenv
+
+load_dotenv(Path(__file__).resolve().parent / ".env")
 
 testing = os.getenv("DID_TECH_DIE_TESTING", "false").lower() == "true"
 
