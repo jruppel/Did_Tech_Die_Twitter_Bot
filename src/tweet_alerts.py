@@ -1,4 +1,4 @@
-import constants
+from src import constants
 import requests
 
 url, topic = constants.ntfy_url, constants.ntfy_tweet_alerts_topic
@@ -19,4 +19,4 @@ def send_tweet_notification(tweet_url, new_tweet):
         return response
     except Exception as e:
         logging.warning(f"Failed to send tweet notification via ntfy: {e}")
-        return None
+        return None

@@ -1,10 +1,10 @@
 # Tweets
 from datetime import datetime
-import constants
-import database
-import game_info
-import tweet_alerts
-import web_scraping
+from src import constants
+from src import database
+from src import game_info
+from src import tweet_alerts
+from src import web_scraping
 
 logging = constants.logging
 client = constants.client

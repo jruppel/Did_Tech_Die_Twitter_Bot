@@ -3,7 +3,7 @@ from datetime import datetime
 import requests
 from requests.adapters import HTTPAdapter
 from urllib3.util import Retry
-import constants
+from src import constants
 
 logging = constants.logging
 url = constants.url

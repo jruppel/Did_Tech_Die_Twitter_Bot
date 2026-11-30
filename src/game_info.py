@@ -1,7 +1,7 @@
 # Game Info
 from datetime import datetime
 import re
-import constants
+from src import constants
 
 logging = constants.logging
 

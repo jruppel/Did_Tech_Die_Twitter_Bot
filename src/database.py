@@ -1,7 +1,7 @@
 # Database
 from datetime import datetime, timezone
 import sqlalchemy as db
-import constants
+from src import constants
 
 logging = constants.logging
 
@@ -131,4 +131,4 @@ class Database:
                     last_updated_at=utc_now()
                 )   
             )
-        logging.info(f"Incremented correction count for {game_id}")
+        logging.info(f"Incremented correction count for {game_id}")
