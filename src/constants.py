@@ -7,7 +7,7 @@ from dotenv import load_dotenv
 
 load_dotenv(Path(__file__).resolve().parent / ".env")
 
-testing = os.getenv("DID_TECH_DIE_TESTING", "false").lower() == "true"
+testing = os.getenv("DID_TECH_DIE_TESTING", "true").lower() == "true"
 
 # DB info: in test mode uses local sqlite, in production reads NEON_DATABASE_URL
 sql_db = "sqlite:///gamedata.db" if testing else os.environ.get("NEON_DATABASE_URL", "")
