@@ -1,4 +1,5 @@
 # Tweets
+import tweepy
 from datetime import datetime
 from src import constants
 from src import database
@@ -67,7 +68,10 @@ def replace_post(game_id, new_post, old_post_id=None):
 
     try:
         response = client.create_tweet(text=new_post)
-        new_post_id = response.data["id"]
+        if isinstance(response, tweepy.Response):
+            new_post_id = response.data["id"]
+        else:
+            raise TypeError("Unexpected response type from Tweepy")
     except Exception as e:
         logging.error(f"Failed creating replacement post for game {game_id}: {e}")
         return False
@@ -156,7 +160,10 @@ def process_games(sport):
         else:
             try:
                 response = client.create_tweet(text=post_text)
-                post_id = response.data["id"]
+                if isinstance(response, tweepy.Response):
+                    post_id = response.data["id"]
+                else:
+                    raise TypeError("Unexpected response type from Tweepy")
                 tweet_url = f"https://twitter.com/user/status/{post_id}"
                 logging.info(f"Link:\n{tweet_url}\nTweet:\n{post_text}")
                 tweet_alerts.send_tweet_notification(tweet_url, post_text)
