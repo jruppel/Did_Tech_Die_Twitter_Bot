@@ -142,3 +142,54 @@ def test_extract_game_details_without_boxscore(monkeypatch):
     assert result["opponent_score"] == "4"
     assert result["team_record"] == ""
     assert result["opponent_record"] == ""
+
+def test_extract_game_details_without_final_score(monkeypatch):
+    monkeypatch.setattr(
+        game_info, "nan_time_to_time", lambda value: value
+    )
+    monkeypatch.setattr(
+        game_info, "get_overall_record", lambda value: value
+    )
+
+    game = {
+        "id": "12347",
+        "date": "2026-11-15T00:00:00",
+        "time": "2:30 PM",
+        "atVs": "vs",
+        "opponent": {"title": "Tulane"},
+        "result": {
+                "teamScore": "",
+                "opponentScore": "",
+                "postscoreInfo": ""
+        }
+    }
+
+    results_data = {
+        "resultStatus": "",
+        "boxscore": None
+    }
+
+    result = game_info.extract_game_details(
+        game, "womens-bowling", results_data
+    )
+
+    assert result is None
+
+
+def test_extract_track_score_men():
+    result = game_info.extract_track_score(
+        "W 2nd; M 3rd", "mens-cross-country"
+        )
+    assert result == "3rd"
+
+def test_extract_track_score_women():
+    result = game_info.extract_track_score(
+        "W 2nd; M 3rd", "womens-cross-country"
+        )
+    assert result == "2nd"
+
+def test_extract_track_score_missing_placement():
+    result = game_info.extract_track_score(
+        "W 2nd", "mens-cross-country"
+    )
+    assert result is None
